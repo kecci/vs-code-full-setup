@@ -1,0 +1,130 @@
+{
+  // --- Full Configuration ---
+  "editor.formatOnSave": true,
+  "go.toolsManagement.autoUpdate": true,
+  "go.gopath": "/Users/abyankecci/go",
+  "go.goroot": "/Users/abyankecci/.gvm/gos/go1.26.0",
+  // Use goimports for formatting, which organizes imports
+  "go.formatTool": "default",
+  // Enable the Go language server (gopls)
+  "go.useLanguageServer": true,
+  // Custom tags
+  "go.addTags": {
+    "tags": "json",
+    "options": "json=omitempty",
+    "promptForTags": false,
+    "transform": "snakecase",
+  },
+  // gopls formatting
+  "gopls": {
+    "formatting.gofumpt": true,
+    "usePlaceholders": true,
+    "ui.semanticTokens": true,
+    "staticcheck": false, // Enable/Disable if not causing memory issues
+  },
+  // Enable linting on save using golangci-lint (requires installation)
+  "go.lintTool": "golangci-lint",
+  "go.lintFlags": ["--fast", "--timeout", "5m", "--fix"],
+  // test tags
+  "go.testTags": "",
+  // disable test caching, race and show coverage (in sync with makefile)
+  "go.testFlags": [
+    "-cover",
+    "-race",
+    "-count=1",
+    "-benchtime=5s",
+    "-timeout=5m",
+    "-v",
+  ],
+  "go.enableCodeLens": {
+    "runtest": true,
+  },
+  // Go-specific editor settings
+  "[go]": {
+    "editor.insertSpaces": false,
+    "editor.formatOnSave": true,
+    "editor.formatOnSaveMode": "file",
+    "editor.stickyScroll.enabled": true, // Better navigation for long files
+    // Organize imports and apply all fixes on save
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "always",
+      "source.fixAll": "always",
+    },
+  },
+  // Enable inlay hints for better readability
+  "go.inlayHints.compositeLiteralFields": true,
+  "go.inlayHints.compositeLiteralTypes": true,
+  "go.inlayHints.functionTypeParameters": true,
+  "go.inlayHints.parameterNames": true,
+  "go.inlayHints.rangeVariableTypes": true,
+  "go.inlayHints.constantValues": true,
+  // Security checks
+  "go.diagnostic.vulncheck": "Imports",
+  // GitLens AI configuration
+  "gitlens.ai.model": "vscode",
+  "gitlens.ai.vscode.model": "copilot:gpt-4.1",
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "files.autoSave": "afterDelay",
+  "workbench.colorTheme": "Developers Theme - Slack Dark",
+  // Visual Comfort: Making the Editor Easy on the Eyes
+  "workbench.startupEditor": "none",
+  "editor.minimap.enabled": false,
+  "editor.renderWhitespace": "boundary",
+  "editor.guides.bracketPairs": true,
+  "editor.bracketPairColorization.enabled": true,
+  // Editor Behavior: Finding the Sweet Spot
+  "editor.detectIndentation": true,
+  "editor.wordWrap": "on",
+  "editor.linkedEditing": true,
+  "editor.stickyScroll.enabled": true,
+  "explorer.compactFolders": false,
+  // Git Settings: Reducing Friction
+  "git.ignoreRebaseWarning": true,
+  "git.replaceTagsWhenPull": true,
+  "git.autorefresh": true,
+  "git.confirmSync": false,
+  "git.enableSmartCommit": true,
+  "git.autofetch": true,
+  "git.openRepositoryInParentFolders": "never",
+  // Telemetry
+  "telemetry.telemetryLevel": "off",
+  // Language-Specific Settings: TypeScript and JavaScript
+  "typescript.preferences.importModuleSpecifier": "relative",
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  // Performance Considerations
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/coverage": true,
+  },
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/dist/**": true,
+  },
+  "files.exclude": {
+    "**/.trunk/*actions/": true,
+    "**/.trunk/*logs/": true,
+    "**/.trunk/*notifications/": true,
+    "**/.trunk/*out/": true,
+    "**/.trunk/*plugins/": true,
+  },
+  "terminal.integrated.scrollback": 10000,
+  "http.systemCertificatesNode": true,
+  "chat.viewSessions.orientation": "stacked",
+  // Trivy
+  "trivy.binaryPath": "/Users/abyankecci/.vscode/extensions/aquasecurityofficial.trivy-vulnerability-scanner-1.8.11/trivy",
+  "security.workspace.trust.untrustedFiles": "open",
+  // Sonarlint
+  "sonarlint.pathToNodeExecutable": "/Users/abyankecci/.nvm/versions/node/v24.13.1/bin/node",
+  // Gemini
+  "geminicodeassist.project": "gen-lang-client-0834493665",
+  "geminicodeassist.displayInlineContextHint": false,
+  // Copilot
+  "github.copilot.enable": {
+    "*": false,
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false
+  },
+}
